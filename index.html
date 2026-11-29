@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#01875f" />
+  <title>স্মার্ট পিল রিমাইন্ডার — বাংলা ভয়েস ঔষধ রিমাইন্ডার</title>
+  <meta name="description" content="আপনজনের কণ্ঠে বাংলা ভয়েস অ্যালার্ম এবং ছবিসহ সম্পূর্ণ অফলাইন ও লাইটওয়েট ঔষধ রিমাইন্ডার অ্যাপ।" />
+
+  <!-- Open Graph (হোয়াটসঅ্যাপ / ফেসবুকে লিংক শেয়ার করলে সুন্দর প্রিভিউ দেখাবে) -->
+  <meta property="og:title" content="স্মার্ট পিল রিমাইন্ডার — বাংলা ভয়েস ঔষধ অ্যালার্ম" />
+  <meta property="og:description" content="খাবার আগে বা পরে ঠিক সময়ে ঔষধ মনে করিয়ে দেবে ছবি ও বাংলা ভয়েসে। ১০০% অফলাইন এবং ফ্রি।" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f7f9;
+      --surface-elevated: #ffffff;
+      --border: #e4e8ee;
+      --text: #1c1f24;
+      --text-secondary: #5c6470;
+      --primary: #01875f;
+      --primary-hover: #016f4d;
+      --primary-soft: rgba(1, 135, 95, 0.11);
+      --danger-soft: rgba(217, 48, 37, 0.1);
+      --star: #f59e0b;
+      --shadow: 0 6px 24px rgba(16, 24, 40, 0.06);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #111317;
+      --surface: #1b1e24;
+      --surface-elevated: #22262e;
+      --border: #2c313c;
+      --text: #f2f4f8;
+      --text-secondary: #9aa3b2;
+      --primary: #00a876;
+      --primary-hover: #008f64;
+      --primary-soft: rgba(0, 168, 118, 0.15);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: calc(14px + env(safe-area-inset-top)) 18px 42px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .store-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .theme-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .theme-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* App Header (Play Store Style) */
+    .app-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .app-icon {
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #01875f 0%, #00b884 100%);
+      box-shadow: 0 8px 20px rgba(1, 135, 95, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .app-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .app-title {
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .dev-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .sub-tags {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Metrics Strip */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 12px 0;
+      margin-bottom: 20px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .metric-item {
+      text-align: center;
+      position: relative;
+      padding: 0 6px;
+    }
+
+    .metric-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 18%;
+      height: 64%;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .metric-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Action Buttons */
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn-download {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 13px 20px;
+      border-radius: var(--radius-pill);
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(1, 135, 95, 0.25);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-download:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-download:active {
+      transform: scale(0.98);
+    }
+
+    .btn-share {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 16px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-share:active {
+      transform: scale(0.96);
+    }
+
+    .verified-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    /* Screenshots Carousel */
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .carousel {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin: 0 -18px 24px;
+      padding-left: 18px;
+      padding-right: 18px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .screen-card {
+      flex: 0 0 185px;
+      height: 330px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      scroll-snap-align: start;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px;
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+
+    /* আসল স্ক্রিনশট ছবি বসালে এই ক্লাসটি ফুল-ফিট দেখাবে */
+    .screen-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .mock-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .mock-heading {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .mock-ui {
+      flex: 1;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mock-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 8px;
+      border-radius: 8px;
+      background: var(--surface);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .mock-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .mock-btn-green {
+      margin-top: auto;
+      text-align: center;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px;
+      border-radius: 8px;
+    }
+
+    /* Content Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .desc-text {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .check-icon {
+      color: var(--primary);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    /* Changelog */
+    .changelog-box {
+      font-size: 14px;
+      color: var(--text-secondary);
+      white-space: pre-line;
+    }
+
+    .version-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Install Steps */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Data Safety */
+    .safety-grid {
+      display: grid;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .safety-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Developer Social Contact Bar */
+    .contact-card {
+      text-align: center;
+    }
+
+    .contact-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .contact-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .social-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .social-btn:active {
+      transform: scale(0.95);
+    }
+
+    .social-wa:hover { border-color: #25d366; color: #25d366; }
+    .social-tg:hover { border-color: #229ed9; color: #229ed9; }
+    .social-fb:hover { border-color: #1877f2; color: #1877f2; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 20px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(90px);
+      background: #1f242d;
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar -->
+    <div class="topbar">
+      <span class="store-badge">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        অফিশিয়াল ডাউনলোড
+      </span>
+      <button class="theme-btn" id="themeToggle" aria-label="ডার্ক বা লাইট মোড পরিবর্তন করুন" title="থিম পরিবর্তন করুন">
+        <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+      </button>
+    </div>
+
+    <!-- App Header -->
+    <header class="app-header">
+      <!-- আপনার আসল লোগো ব্যবহার করতে নিচের SVG মুছে <img src="logo.png" alt="Logo" /> বসিয়ে দিন -->
+      <div class="app-icon">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/>
+          <path d="m8.5 8.5 7 7"/>
+        </svg>
+      </div>
+
+      <div class="app-meta">
+        <h1 class="app-title" id="appName">স্মার্ট পিল রিমাইন্ডার</h1>
+        <div class="dev-name">
+          <span>BdAsadul</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </div>
+        <div class="sub-tags">১০০% অফলাইন • বিজ্ঞাপনমুক্ত • লগইন প্রয়োজন নেই</div>
+      </div>
+    </header>
+
+    <!-- Metrics Strip -->
+    <section class="metrics" aria-label="অ্যাপের তথ্য">
+      <div class="metric-item">
+        <div class="metric-value">
+          ৪.৯
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--star)"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div class="metric-label">ব্যবহারকারী রেটিং</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-value" id="appSize">৪.২ MB</div>
+        <div class="metric-label">হালকা সাইজ</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-value" id="appVersion">v1.0.0</div>
+        <div class="metric-label">সর্বশেষ ভার্সন</div>
+      </div>
+    </section>
+
+    <!-- Download & Share Buttons -->
+    <div class="actions">
+      <a href="#" id="downloadBtn" class="btn-download" download>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span>ডাউনলোড করুন (APK)</span>
+      </a>
+      <button type="button" id="shareBtn" class="btn-share" aria-label="অ্যাপ শেয়ার করুন">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"/>
+          <circle cx="6" cy="12" r="3"/>
+          <circle cx="18" cy="19" r="3"/>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+        </svg>
+        <span>শেয়ার</span>
+      </button>
+    </div>
+
+    <div class="verified-strip">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      <span>নিরাপদ APK • Android 8.0 বা তার উপরের সব ফোনে চলবে</span>
+    </div>
+
+    <!-- Screenshots Preview Carousel -->
+    <div class="section-title">অ্যাপের ঝলক</div>
+    <div class="carousel">
+      <!-- আসল স্ক্রিনশট যোগ করতে প্রতিটি .screen-card এর ভেতর শুধু <img src="screen1.webp" alt="স্ক্রিনশট ১" /> দিন -->
+      <div class="screen-card">
+        <div>
+          <span class="mock-pill">হোম রুটিন</span>
+          <div class="mock-heading">সকাল, দুপুর ও রাতের সহজ তালিকা</div>
+        </div>
+        <div class="mock-ui">
+          <div class="mock-row"><span>সকাল • খাবার আগে</span><span class="mock-dot"></span></div>
+          <div class="mock-row"><span>দুপুর • খাবার পরে</span><span class="mock-dot"></span></div>
+          <div class="mock-row"><span>রাত • খাবার পরে</span><span class="mock-dot"></span></div>
+          <div class="mock-btn-green">আজকের ৩/৩টি সম্পন্ন</div>
+        </div>
+      </div>
+
+      <div class="screen-card">
+        <div>
+          <span class="mock-pill">ফুল-স্ক্রিন অ্যালার্ম</span>
+          <div class="mock-heading">ঔষধের বড় ছবিসহ বাংলা ভয়েস</div>
+        </div>
+        <div class="mock-ui">
+          <div style="text-align:center; padding:16px 0; font-size:28px;">💊</div>
+          <div style="text-align:center; font-size:12px; font-weight:700;">প্রেসারের সাদা বড়ি</div>
+          <div style="text-align:center; font-size:11px; color:var(--text-secondary);">খাবারের আগে • ১টি ট্যাবলেট</div>
+          <div class="mock-btn-green">খেয়েছি ✓</div>
+        </div>
+      </div>
+
+      <div class="screen-card">
+        <div>
+          <span class="mock-pill">আপনজনের কণ্ঠ</span>
+          <div class="mock-heading">নিজের কণ্ঠে রিমাইন্ডার সেট করুন</div>
+        </div>
+        <div class="mock-ui">
+          <div style="text-align:center; padding:18px 0; font-size:26px;">🎙️</div>
+          <div style="font-size:11.5px; color:var(--text-secondary); text-align:center;">
+            "আব্বু, নাশতার আগে প্রেসারের বড়িটা খেয়ে নাও"
+          </div>
+          <div class="mock-btn-green">ভয়েস টেস্ট করুন</div>
+        </div>
+      </div>
+
+      <div class="screen-card">
+        <div>
+          <span class="mock-pill">স্টক ও ভল্ট</span>
+          <div class="mock-heading">ঔষধ শেষ হওয়ার আগেই সতর্কতা</div>
+        </div>
+        <div class="mock-ui">
+          <div class="mock-row"><span>বাকি আছে</span><span>৩ দিন</span></div>
+          <div class="mock-row"><span>প্রেসক্রিপশন</span><span>সংরক্ষিত</span></div>
+          <div class="mock-btn-green">ফ্যামিলি রিপোর্ট</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- About App -->
+    <div class="section-title">এই অ্যাপ সম্পর্কে</div>
+    <section class="card">
+      <p class="desc-text">
+        ব্যস্ততা কিংবা বয়সের কারণে অনেকেই সময়মতো ঔষধ খেতে ভুলে যান। <strong>স্মার্ট পিল রিমাইন্ডার</strong> সম্পূর্ণ অফলাইন ও সহজ বাংলায় তৈরি, যাতে বয়স্ক বাবা-মা থেকে শুরু করে সবাই নির্ভুলভাবে ঔষধের রুটিন মেনে চলতে পারেন।
+      </p>
+
+      <div class="chips">
+        <span class="chip">বাংলা ভয়েস অ্যালার্ম</span>
+        <span class="chip">আপনজনের কণ্ঠ রেকর্ড</span>
+        <span class="chip">ঔষধের ছবি</span>
+        <span class="chip">সিনিয়র-ফ্রেন্ডলি</span>
+      </div>
+
+      <ul class="feature-list">
+        <li>
+          <svg class="check-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span><strong>ছবিসহ ফুল-স্ক্রিন অ্যালার্ম:</strong> ফোন লক থাকলেও ঔষধের পাতার বড় ছবি ও স্পষ্ট বাংলা ভয়েস ভেসে উঠবে।</span>
+        </li>
+        <li>
+          <svg class="check-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span><strong>আপনজনের কণ্ঠে রিমাইন্ডার:</strong> মাত্র ৫-১০ সেকেন্ডের ভয়েস রেকর্ড করে বাবা-মায়ের জন্য অ্যালার্ম সেট করার সুবিধা।</span>
+        </li>
+        <li>
+          <svg class="check-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span><strong>স্টক ও প্রেসক্রিপশন ভল্ট:</strong> ঔষধ ফুরিয়ে আসার ৩ দিন আগেই সতর্কবার্তা এবং প্রেসক্রিপশনের ছবি নিরাপদে সংরক্ষণ।</span>
+        </li>
+        <li>
+          <svg class="check-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span><strong>অটো-আপডেট সুবিধা:</strong> নতুন ভার্সন এলে অ্যাপের ভেতর থেকেই সরাসরি আপডেট করা যাবে, আগের ডাটা হারাবে না।</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- What's New -->
+    <div class="section-title">
+      <span>নতুন কী আছে</span>
+      <span class="version-pill" id="changelogVersion">v1.0.0</span>
+    </div>
+    <section class="card">
+      <div class="changelog-box" id="changelogText">• প্রথম স্থিতিশীল রিলিজ (১০০% অফলাইন ও লাইটওয়েট)
+• বাংলা ভয়েস ও নিজস্ব কণ্ঠ রেকর্ডিং অ্যালার্ম যুক্ত করা হয়েছে
+• ফুল-স্ক্রিন লক-স্ক্রিন পপআপ এবং ডার্ক/লাইট মোড সাপোর্ট</div>
+    </section>
+
+    <!-- Simple Install Guide -->
+    <div class="section-title">কীভাবে ইনস্টল করবেন?</div>
+    <section class="card">
+      <div class="steps">
+        <div class="step-item">
+          <span class="step-num">১</span>
+          <span>উপরের সবুজ <strong>「ডাউনলোড করুন (APK)」</strong> বাটনে চাপ দিয়ে ফাইলটি ডাউনলোড করুন।</span>
+        </div>
+        <div class="step-item">
+          <span class="step-num">২</span>
+          <span>ডাউনলোড শেষে নোটিফিকেশন বা ফাইলে ট্যাপ করে <strong>Install</strong> চাপুন।</span>
+        </div>
+        <div class="step-item">
+          <span class="step-num">৩</span>
+          <span>প্রথমবার অনুমতি চাইলে <strong>Settings → Allow from this source</strong> চালু করে দিন, এরপর অ্যাপ ওপেন করুন।</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data Safety -->
+    <div class="section-title">ডাটা ও গোপনীয়তা</div>
+    <section class="card">
+      <div class="safety-grid">
+        <div class="safety-row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>কোনো ব্যক্তিগত তথ্য, ফোন নম্বর বা ইমেইল সংগ্রহ করা হয় না।</span>
+        </div>
+        <div class="safety-row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>আপনার ঔষধের ছবি ও ভয়েস রেকর্ড শুধু আপনার ফোনেই অফলাইনে জমা থাকে।</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Developer Contact -->
+    <section class="card contact-card">
+      <div class="contact-title">সহায়তা ও যোগাযোগ</div>
+      <div class="contact-sub">যেকোনো পরামর্শ বা সমস্যার জন্য সরাসরি যোগাযোগ করুন</div>
+      <div class="social-row">
+        <a class="social-btn social-wa" href="https://wa.me/8801787900603" target="_blank" rel="noopener">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.95L0 24l6.31-1.65a11.88 11.88 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.35 11.92-11.92a11.85 11.85 0 0 0-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.88 9.88 0 0 1-1.52-5.25c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.9 9.88Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+          WhatsApp
+        </a>
+        <a class="social-btn social-tg" href="https://t.me/Bdasadul" target="_blank" rel="noopener">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0h-.056Zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635Z"/></svg>
+          Telegram
+        </a>
+        <a class="social-btn social-fb" href="https://www.facebook.com/BdAsadul" target="_blank" rel="noopener">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.971H15.83c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073Z"/></svg>
+          Facebook
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> BdAsadul • স্মার্ট পিল রিমাইন্ডার
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ======= এখানে আপনার APK লিংক ও তথ্য পরিবর্তন করুন =======
+    const APP_CONFIG = {
+      versionName: "1.0.0",
+      apkSize: "৪.২ MB",
+      apkUrl: "https://YOUR-DIRECT-APK-DOWNLOAD-LINK.apk",
+      // একই ফোল্ডারে update.json রাখলে পেজটি স্বয়ংক্রিয়ভাবে সর্বশেষ ভার্সন ও লিংক আপডেট করে নেবে
+      updateJsonUrl: "./update.json"
+    };
+    // =========================================================
+
+    const downloadBtn = document.getElementById("downloadBtn");
+    const appVersionEl = document.getElementById("appVersion");
+    const appSizeEl = document.getElementById("appSize");
+    const changelogVersionEl = document.getElementById("changelogVersion");
+    const changelogTextEl = document.getElementById("changelogText");
+    const toastEl = document.getElementById("toast");
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function applyConfig(cfg) {
+      if (cfg.apkUrl) downloadBtn.href = cfg.apkUrl;
+      if (cfg.versionName) {
+        const v = cfg.versionName.startsWith("v") ? cfg.versionName : "v" + cfg.versionName;
+        appVersionEl.textContent = v;
+        changelogVersionEl.textContent = v;
+      }
+      if (cfg.apkSize) appSizeEl.textContent = cfg.apkSize;
+      if (cfg.changelog) changelogTextEl.textContent = cfg.changelog;
+    }
+
+    applyConfig(APP_CONFIG);
+
+    // নীরবে update.json চেক করা (থাকলে অটো আপডেট হবে, না থাকলে কোনো এরর দেখাবে না)
+    if (APP_CONFIG.updateJsonUrl) {
+      fetch(APP_CONFIG.updateJsonUrl, { cache: "no-store" })
+        .then(res => (res.ok ? res.json() : null))
+        .then(data => { if (data) applyConfig(data); })
+        .catch(() => {});
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    }
+
+    downloadBtn.addEventListener("click", () => {
+      showToast("ডাউনলোড শুরু হচ্ছে...");
+    });
+
+    // Share Button (Android Native Share + Fallback Copy)
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const shareData = {
+        title: "স্মার্ট পিল রিমাইন্ডার",
+        text: "বাবা-মা ও পরিবারের সবার জন্য বাংলা ভয়েস ও ছবিসহ ঔষধ রিমাইন্ডার অ্যাপ:",
+        url: window.location.href
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (e) {}
+      }
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast("ডাউনলোড লিংক কপি হয়েছে!");
+      } catch (e) {
+        showToast("ব্রাউজার থেকে লিংকটি কপি করুন।");
+      }
+    });
+
+    // System-synced Dark / Light Mode + Manual Toggle
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+    const sunSvg = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+    const moonSvg = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      themeIcon.innerHTML = theme === "dark" ? sunSvg : moonSvg;
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#111317" : "#01875f");
+    }
+
+    const savedTheme = localStorage.getItem("spr_theme");
+    setTheme(savedTheme || (mediaQuery.matches ? "dark" : "light"));
+
+    mediaQuery.addEventListener("change", (e) => {
+      if (!localStorage.getItem("spr_theme")) {
+        setTheme(e.matches ? "dark" : "light");
+      }
+    });
+
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      localStorage.setItem("spr_theme", next);
+      setTheme(next);
+    });
+  </script>
+</body>
+</html>
