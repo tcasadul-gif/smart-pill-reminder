@@ -1,6 +1,6 @@
 {
-  "versionCode": 1,
-  "versionName": "1.0.1",
+  "versionCode": 2,
+  "versionName": "1.0.0",
   "apkSize": "10.1 MB",
   "apkUrl": "https://github.com/USERNAME/smart-pill-reminder/releases/download/v1.0.0/SmartPillReminder-v1.0.0.apk",
   "changelog": "• প্রথম স্থিতিশীল রিলিজ (১০০% অফলাইন)\n• বাংলা ভয়েস ও আপনজনের কণ্ঠে অ্যালার্ম\n• ছবিসহ ফুল-স্ক্রিন লক-স্ক্রিন পপআপ",
