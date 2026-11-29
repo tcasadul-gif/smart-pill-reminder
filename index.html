@@ -7,9 +7,12 @@
   <title>স্মার্ট পিল রিমাইন্ডার — বাংলা ভয়েস ঔষধ রিমাইন্ডার</title>
   <meta name="description" content="আপনজনের কণ্ঠে বাংলা ভয়েস অ্যালার্ম এবং ছবিসহ সম্পূর্ণ অফলাইন ও লাইটওয়েট ঔষধ রিমাইন্ডার অ্যাপ।" />
 
-  <!-- Open Graph (হোয়াটসঅ্যাপ / ফেসবুকে লিংক শেয়ার করলে সুন্দর প্রিভিউ দেখাবে) -->
+  <link rel="icon" type="image/png" href="logo.png" />
+
+  <!-- Open Graph (হোয়াটসঅ্যাপ / ফেসবুকে লিংক শেয়ার করলে লোগোসহ সুন্দর প্রিভিউ দেখাবে) -->
   <meta property="og:title" content="স্মার্ট পিল রিমাইন্ডার — বাংলা ভয়েস ঔষধ অ্যালার্ম" />
   <meta property="og:description" content="খাবার আগে বা পরে ঠিক সময়ে ঔষধ মনে করিয়ে দেবে ছবি ও বাংলা ভয়েসে। ১০০% অফলাইন এবং ফ্রি।" />
+  <meta property="og:image" content="https://tcasadul-gif.github.io/smart-pill-reminder/logo.png" />
   <meta property="og:type" content="website" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,9 +30,8 @@
       --primary: #01875f;
       --primary-hover: #016f4d;
       --primary-soft: rgba(1, 135, 95, 0.11);
-      --danger-soft: rgba(217, 48, 37, 0.1);
       --star: #f59e0b;
-      --shadow: 0 6px 24px rgba(16, 24, 40, 0.06);
+      --shadow: 0 6px 24px rgba(16, 24, 40, 0.08);
       --radius-lg: 18px;
       --radius-md: 12px;
       --radius-pill: 999px;
@@ -120,7 +122,7 @@
       height: 78px;
       border-radius: 20px;
       background: linear-gradient(135deg, #01875f 0%, #00b884 100%);
-      box-shadow: 0 8px 20px rgba(1, 135, 95, 0.28);
+      box-shadow: 0 8px 20px rgba(1, 135, 95, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -132,6 +134,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
     .app-meta {
@@ -269,7 +272,7 @@
       margin-bottom: 24px;
     }
 
-    /* Screenshots Carousel */
+    /* Screenshots Carousel (Play Store Full-Bleed Style) */
     .section-title {
       font-size: 18px;
       font-weight: 700;
@@ -283,7 +286,7 @@
       display: flex;
       gap: 12px;
       overflow-x: auto;
-      padding-bottom: 8px;
+      padding-bottom: 10px;
       margin: 0 -18px 24px;
       padding-left: 18px;
       padding-right: 18px;
@@ -296,85 +299,73 @@
     }
 
     .screen-card {
-      flex: 0 0 185px;
-      height: 330px;
-      border-radius: 18px;
+      flex: 0 0 172px;
+      height: 365px;
+      border-radius: 16px;
       border: 1px solid var(--border);
       background: var(--surface);
       scroll-snap-align: start;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 14px;
-      position: relative;
+      padding: 0;
       box-shadow: var(--shadow);
+      cursor: zoom-in;
+      transition: transform 0.18s ease;
     }
 
-    /* আসল স্ক্রিনশট ছবি বসালে এই ক্লাসটি ফুল-ফিট দেখাবে */
+    .screen-card:active {
+      transform: scale(0.97);
+    }
+
     .screen-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 12px;
+      display: block;
     }
 
-    .mock-pill {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: var(--radius-pill);
-      background: var(--primary-soft);
-      color: var(--primary);
-      margin-bottom: 8px;
-    }
-
-    .mock-heading {
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.3;
-      margin-bottom: 10px;
-    }
-
-    .mock-ui {
-      flex: 1;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .mock-row {
+    /* Lightbox Zoom Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 7px 8px;
-      border-radius: 8px;
-      background: var(--surface);
-      font-size: 11.5px;
-      font-weight: 600;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 200;
     }
 
-    .mock-dot {
-      width: 8px;
-      height: 8px;
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 88vh;
+      border-radius: 16px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: calc(16px + env(safe-area-inset-top));
+      right: 16px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      background: var(--primary);
-    }
-
-    .mock-btn-green {
-      margin-top: auto;
-      text-align: center;
-      background: var(--primary);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 7px;
-      border-radius: 8px;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     /* Content Cards */
@@ -509,7 +500,8 @@
     .social-row {
       display: flex;
       justify-content: center;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .social-btn {
@@ -583,12 +575,8 @@
 
     <!-- App Header -->
     <header class="app-header">
-      <!-- আপনার আসল লোগো ব্যবহার করতে নিচের SVG মুছে <img src="logo.png" alt="Logo" /> বসিয়ে দিন -->
       <div class="app-icon">
-        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/>
-          <path d="m8.5 8.5 7 7"/>
-        </svg>
+        <img src="logo.png" alt="স্মার্ট পিল রিমাইন্ডার লোগো" />
       </div>
 
       <div class="app-meta">
@@ -650,58 +638,10 @@
     <!-- Screenshots Preview Carousel -->
     <div class="section-title">অ্যাপের ঝলক</div>
     <div class="carousel">
-      <!-- আসল স্ক্রিনশট যোগ করতে প্রতিটি .screen-card এর ভেতর শুধু <img src="screen1.webp" alt="স্ক্রিনশট ১" /> দিন -->
-      <div class="screen-card">
-        <div>
-          <span class="mock-pill">হোম রুটিন</span>
-          <div class="mock-heading">সকাল, দুপুর ও রাতের সহজ তালিকা</div>
-        </div>
-        <div class="mock-ui">
-          <div class="mock-row"><span>সকাল • খাবার আগে</span><span class="mock-dot"></span></div>
-          <div class="mock-row"><span>দুপুর • খাবার পরে</span><span class="mock-dot"></span></div>
-          <div class="mock-row"><span>রাত • খাবার পরে</span><span class="mock-dot"></span></div>
-          <div class="mock-btn-green">আজকের ৩/৩টি সম্পন্ন</div>
-        </div>
-      </div>
-
-      <div class="screen-card">
-        <div>
-          <span class="mock-pill">ফুল-স্ক্রিন অ্যালার্ম</span>
-          <div class="mock-heading">ঔষধের বড় ছবিসহ বাংলা ভয়েস</div>
-        </div>
-        <div class="mock-ui">
-          <div style="text-align:center; padding:16px 0; font-size:28px;">💊</div>
-          <div style="text-align:center; font-size:12px; font-weight:700;">প্রেসারের সাদা বড়ি</div>
-          <div style="text-align:center; font-size:11px; color:var(--text-secondary);">খাবারের আগে • ১টি ট্যাবলেট</div>
-          <div class="mock-btn-green">খেয়েছি ✓</div>
-        </div>
-      </div>
-
-      <div class="screen-card">
-        <div>
-          <span class="mock-pill">আপনজনের কণ্ঠ</span>
-          <div class="mock-heading">নিজের কণ্ঠে রিমাইন্ডার সেট করুন</div>
-        </div>
-        <div class="mock-ui">
-          <div style="text-align:center; padding:18px 0; font-size:26px;">🎙️</div>
-          <div style="font-size:11.5px; color:var(--text-secondary); text-align:center;">
-            "আব্বু, নাশতার আগে প্রেসারের বড়িটা খেয়ে নাও"
-          </div>
-          <div class="mock-btn-green">ভয়েস টেস্ট করুন</div>
-        </div>
-      </div>
-
-      <div class="screen-card">
-        <div>
-          <span class="mock-pill">স্টক ও ভল্ট</span>
-          <div class="mock-heading">ঔষধ শেষ হওয়ার আগেই সতর্কতা</div>
-        </div>
-        <div class="mock-ui">
-          <div class="mock-row"><span>বাকি আছে</span><span>৩ দিন</span></div>
-          <div class="mock-row"><span>প্রেসক্রিপশন</span><span>সংরক্ষিত</span></div>
-          <div class="mock-btn-green">ফ্যামিলি রিপোর্ট</div>
-        </div>
-      </div>
+      <div class="screen-card"><img src="screen1.png" alt="আজকের রুটিন" loading="lazy" /></div>
+      <div class="screen-card"><img src="screen2.png" alt="অ্যালার্ম ও ঔষধ যোগ" loading="lazy" /></div>
+      <div class="screen-card"><img src="screen3.png" alt="প্রেসক্রিপশন ও রিপোর্ট" loading="lazy" /></div>
+      <div class="screen-card"><img src="screen4.png" alt="সেটিংস ও পারমিশন" loading="lazy" /></div>
     </div>
 
     <!-- About App -->
@@ -808,18 +748,24 @@
     </footer>
   </div>
 
+  <!-- Screenshot Full-Screen Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="বন্ধ করুন">&times;</button>
+    <img id="lightboxImg" src="" alt="স্ক্রিনশট প্রিভিউ" />
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
-    // ======= এখানে আপনার APK লিংক ও তথ্য পরিবর্তন করুন =======
     const APP_CONFIG = {
       versionName: "1.0.0",
       apkSize: "৪.২ MB",
-      apkUrl: "https://YOUR-DIRECT-APK-DOWNLOAD-LINK.apk",
-      // একই ফোল্ডারে update.json রাখলে পেজটি স্বয়ংক্রিয়ভাবে সর্বশেষ ভার্সন ও লিংক আপডেট করে নেবে
-      updateJsonUrl: "./update.json"
+      apkUrl: "",
+      updateSources: [
+        "https://raw.githubusercontent.com/tcasadul-gif/smart-pill-reminder/main/update.json",
+        "./update.json"
+      ]
     };
-    // =========================================================
 
     const downloadBtn = document.getElementById("downloadBtn");
     const appVersionEl = document.getElementById("appVersion");
@@ -831,25 +777,39 @@
     document.getElementById("year").textContent = new Date().getFullYear();
 
     function applyConfig(cfg) {
-      if (cfg.apkUrl) downloadBtn.href = cfg.apkUrl;
-      if (cfg.versionName) {
-        const v = cfg.versionName.startsWith("v") ? cfg.versionName : "v" + cfg.versionName;
+      const apkUrl = cfg.apkUrl || cfg.apk_url;
+      const versionName = cfg.versionName || cfg.version_name;
+      const apkSize = cfg.apkSize || cfg.apk_size;
+      const changelog = cfg.changelog;
+
+      if (apkUrl) downloadBtn.href = apkUrl;
+      if (versionName) {
+        const v = versionName.startsWith("v") ? versionName : "v" + versionName;
         appVersionEl.textContent = v;
         changelogVersionEl.textContent = v;
       }
-      if (cfg.apkSize) appSizeEl.textContent = cfg.apkSize;
-      if (cfg.changelog) changelogTextEl.textContent = cfg.changelog;
+      if (apkSize) appSizeEl.textContent = apkSize;
+      if (changelog) changelogTextEl.textContent = changelog;
     }
 
     applyConfig(APP_CONFIG);
 
-    // নীরবে update.json চেক করা (থাকলে অটো আপডেট হবে, না থাকলে কোনো এরর দেখাবে না)
-    if (APP_CONFIG.updateJsonUrl) {
-      fetch(APP_CONFIG.updateJsonUrl, { cache: "no-store" })
-        .then(res => (res.ok ? res.json() : null))
-        .then(data => { if (data) applyConfig(data); })
-        .catch(() => {});
-    }
+    // স্বয়ংক্রিয়ভাবে update.json থেকে সর্বশেষ APK লিংক, ভার্সন ও চেঞ্জলগ লোড করা (ক্যাশ-বাস্টিংসহ)
+    (async function loadLatestConfig() {
+      const ts = Date.now();
+      for (const baseUrl of APP_CONFIG.updateSources) {
+        try {
+          const res = await fetch(`${baseUrl}?t=${ts}`, { cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            if (data) {
+              applyConfig(data);
+              break;
+            }
+          }
+        } catch (e) {}
+      }
+    })();
 
     function showToast(msg) {
       toastEl.textContent = msg;
@@ -858,8 +818,40 @@
       window.__toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
     }
 
-    downloadBtn.addEventListener("click", () => {
+    downloadBtn.addEventListener("click", (e) => {
+      if (!downloadBtn.getAttribute("href") || downloadBtn.getAttribute("href") === "#") {
+        e.preventDefault();
+        showToast("ডাউনলোড লিংক লোড হচ্ছে, একটু পর আবার চেষ্টা করুন।");
+        return;
+      }
       showToast("ডাউনলোড শুরু হচ্ছে...");
+    });
+
+    // Screenshot Lightbox (ট্যাপ করলেই বড় করে দেখাবে)
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    document.querySelectorAll(".screen-card img").forEach((img) => {
+      img.addEventListener("click", () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+    }
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
     });
 
     // Share Button (Android Native Share + Fallback Copy)
