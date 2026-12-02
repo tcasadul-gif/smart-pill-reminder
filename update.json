@@ -1,8 +1,8 @@
 {
   "versionCode": 11,
   "versionName": "2.2.0",
-  "apkSize": "1.4 MB",
-  "apkUrl": "https://github.com/tcasadul-gif/smart-pill-reminder/releases/download/v2.2.0/app-release.apk",
+  "apkSize": "1.34 MB",
+  "apkUrl": "https://github.com/tcasadul-gif/smart-pill-reminder/releases/download/v2.2.0/Smart.Pill.Reminder_2.2.0.apk",
   "changelog": "• নোটিফিকেশন বার ও লক-স্ক্রিন বাটন তাৎক্ষণিক রেসপন্স আপডেট\n• একই সময়ে একাধিক ঔষধ ও ডাবল-ডোজ প্রতিরোধ সুরক্ষা\n• কল চলাকালীন অ্যালার্ম সুরক্ষা ও ভলিউম/স্ক্রিন বাটনে মিউট\n• অ্যালার্ম মিস হলে লক-স্ক্রিনে সতর্কতা কার্ড ও লাল হোম উইজেট\n• ১-ট্যাপ স্টক রিফিল, বড় লেখা মোড ও অফলাইন ব্যাকআপ (মাত্র ১.৪ MB)",
   "forceUpdate": false
 }
